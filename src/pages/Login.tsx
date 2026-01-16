@@ -142,72 +142,50 @@ const Login = () => {
                 <Link2 className="h-3 w-3 text-success-foreground" />
               </div>
             </div>
-            <div>
-              <h1 className="text-5xl font-bold text-gradient-primary tracking-tight">ChainGuard</h1>
-              <p className="text-muted-foreground text-sm font-medium tracking-widest uppercase mt-1">Blockchain Evidence Custody</p>
-            </div>
           </div>
 
-          {/* Problem statement */}
-          <div className="mb-8 p-5 rounded-xl glass border-l-4 border-l-warning">
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              <span className="text-warning font-semibold">60%+ digital evidence errors</span> occur due to manual handling, 
-              missing logs, and insecure storage. ChainGuard ensures tamper-proof digital evidence with an unbroken chain of custody.
-            </p>
-          </div>
-
-          {/* Key features */}
+          {/* Main headline */}
           <div className="space-y-6 mb-10">
-            <h2 className="text-2xl font-semibold text-foreground">
+            <h2 className="text-3xl font-bold text-foreground leading-tight">
               Immutable Evidence Management
             </h2>
             <p className="text-muted-foreground text-lg leading-relaxed">
-              Secure, transparent, and court-admissible chain of custody for digital evidence. 
-              Every action is cryptographically verified and permanently recorded on blockchain.
+              Secure, transparent, and tamper-proof chain of custody for digital evidence. 
+              Every action is cryptographically verified and permanently recorded.
             </p>
           </div>
 
-          {/* Feature cards - USP highlight */}
-          <div className="grid gap-3 stagger-children">
-            {[
-              { icon: Link2, title: "Blockchain Verified", desc: "Immutable audit trail with cryptographic proof", color: "primary" },
-              { icon: FileCheck, title: "Section 65B Compliant", desc: "Auto-generated certificates for Indian courts", color: "success" },
-              { icon: Scale, title: "Court Ready", desc: "Evidence verification for legal proceedings", color: "accent" },
-              { icon: Users, title: "Role-Based Access", desc: "7 specialized roles with strict permissions", color: "primary" },
-            ].map((feature, i) => (
-              <div 
-                key={i}
-                className="flex items-center gap-4 p-4 rounded-xl glass hover-lift group cursor-default transition-all duration-300"
-              >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                  feature.color === 'success' ? 'bg-success/10 group-hover:bg-success/20' :
-                  feature.color === 'accent' ? 'bg-accent/10 group-hover:bg-accent/20' :
-                  'bg-primary/10 group-hover:bg-primary/20'
-                }`}>
-                  <feature.icon className={`h-6 w-6 ${
-                    feature.color === 'success' ? 'text-success' :
-                    feature.color === 'accent' ? 'text-accent' :
-                    'text-primary'
-                  }`} />
-                </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-foreground">{feature.title}</h3>
-                  <p className="text-sm text-muted-foreground">{feature.desc}</p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+          {/* Three feature cards */}
+          <div className="grid gap-4">
+            <div className="flex items-center gap-4 p-4 rounded-xl glass hover-lift group cursor-default transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-primary/10 group-hover:bg-primary/20 transition-all duration-300">
+                <Fingerprint className="h-6 w-6 text-primary" />
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-foreground">Biometric Security</h3>
+                <p className="text-sm text-muted-foreground">Multi-factor authentication</p>
+              </div>
+            </div>
 
-        {/* Footer */}
-        <div className="absolute bottom-8 left-8 right-8">
-          <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>© 2025 ChainGuard • Blockchain Evidence Custody System</span>
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-success animate-pulse" />
-              Network Operational
-            </span>
+            <div className="flex items-center gap-4 p-4 rounded-xl glass hover-lift group cursor-default transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-success/10 group-hover:bg-success/20 transition-all duration-300">
+                <Link2 className="h-6 w-6 text-success" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-foreground">Blockchain Verified</h3>
+                <p className="text-sm text-muted-foreground">Immutable audit trail</p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4 p-4 rounded-xl glass hover-lift group cursor-default transition-all duration-300">
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-accent/10 group-hover:bg-accent/20 transition-all duration-300">
+                <Lock className="h-6 w-6 text-accent" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-semibold text-foreground">End-to-End Encryption</h3>
+                <p className="text-sm text-muted-foreground">Military-grade protection</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
