@@ -1,0 +1,11 @@
+# Generated crypto materials
+crypto-config/
+
+# Channel artifacts
+channel-artifacts/
+
+# Chaincode packages
+*.tar.gz
+
+# Wallet (contains private keys)
+../../../wallet/

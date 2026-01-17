@@ -1,0 +1,77 @@
+{
+  "name": "chainguard-network",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Org1",
+    "connection": {
+      "timeout": {
+        "peer": {
+          "endorser": "300"
+        },
+        "orderer": "300"
+      }
+    }
+  },
+  "organizations": {
+    "Org1": {
+      "mspid": "Org1MSP",
+      "peers": [
+        "peer0.org1.chainguard.com"
+      ],
+      "certificateAuthorities": [
+        "ca.org1.chainguard.com"
+      ]
+    }
+  },
+  "peers": {
+    "peer0.org1.chainguard.com": {
+      "url": "grpcs://localhost:7051",
+      "tlsCACerts": {
+        "path": "./fabric/network/crypto-config/peerOrganizations/org1.chainguard.com/tlsca/tlsca.org1.chainguard.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.org1.chainguard.com",
+        "hostnameOverride": "peer0.org1.chainguard.com"
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.org1.chainguard.com": {
+      "url": "https://localhost:7054",
+      "caName": "ca-org1",
+      "tlsCACerts": {
+        "path": "./fabric/network/crypto-config/peerOrganizations/org1.chainguard.com/ca/ca.org1.chainguard.com-cert.pem"
+      },
+      "httpOptions": {
+        "verify": false
+      }
+    }
+  },
+  "orderers": {
+    "orderer.chainguard.com": {
+      "url": "grpcs://localhost:7050",
+      "tlsCACerts": {
+        "path": "./fabric/network/crypto-config/ordererOrganizations/chainguard.com/tlsca/tlsca.chainguard.com-cert.pem"
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "orderer.chainguard.com",
+        "hostnameOverride": "orderer.chainguard.com"
+      }
+    }
+  },
+  "channels": {
+    "evidence-channel": {
+      "orderers": [
+        "orderer.chainguard.com"
+      ],
+      "peers": {
+        "peer0.org1.chainguard.com": {
+          "endorsingPeer": true,
+          "chaincodeQuery": true,
+          "ledgerQuery": true,
+          "eventSource": true
+        }
+      }
+    }
+  }
+}

@@ -1,73 +1,201 @@
-# Welcome to your Lovable project
+# ChainGuard - Blockchain Evidence Management System
 
-## Project info
+A production-grade web-based portal for tamper-proof digital evidence management with blockchain-backed chain of custody.
 
-**URL**: https://lovable.dev/projects/83d3f2b2-8240-4ec6-a874-2176cba5dcdf
+## Problem Statement
 
-## How can I edit this code?
+60%+ digital evidence errors occur due to:
+- Manual handling
+- Missing logs
+- Insecure storage
 
-There are several ways of editing your application.
+## Solution
 
-**Use Lovable**
+ChainGuard provides:
+- **Tamper-proof digital evidence** - Files are hashed (SHA-256) and recorded on blockchain
+- **Unbroken chain of custody** - Every action is immutably logged
+- **Role-based access control** - 7 distinct roles with specific permissions
+- **Verifiable audit logs** - Complete transparency for compliance
+- **Court admissibility** - Section 65B certificate generation for Indian courts
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/83d3f2b2-8240-4ec6-a874-2176cba5dcdf) and start prompting.
+## Architecture
 
-Changes made via Lovable will be committed automatically to this repo.
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         FRONTEND                                 │
+│                    React + TypeScript                            │
+│                    (Port 8080)                                   │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                         BACKEND                                  │
+│                  Node.js + Express                               │
+│                    (Port 3001)                                   │
+├─────────────────────────────────────────────────────────────────┤
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────────┐  │
+│  │  PostgreSQL │  │    IPFS     │  │  Blockchain Layer       │  │
+│  │  (Render)   │  │  (Pinata)   │  │  (Hyperledger Fabric)   │  │
+│  └─────────────┘  └─────────────┘  └─────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-**Use your preferred IDE**
+## Role-Based Access Control
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+| Role | Description | Key Actions |
+|------|-------------|-------------|
+| **Evidence Reporter** | Police Officer / Field Investigator | Upload evidence, enter metadata |
+| **Evidence Custodian** | Evidence Storage Officer | Accept/reject evidence, manage transfers, generate 65B certificates |
+| **Case Supervisor** | Senior Police Official | View all case evidence, monitor custody timeline |
+| **Forensic Analyst** | Digital Forensics Expert | Access assigned evidence, upload analysis reports |
+| **Prosecutor** | Public Prosecutor / Legal Officer | Verify evidence, download 65B certificates |
+| **External Auditor** | Oversight Authority | Full read-only audit access |
+| **System Administrator** | Technical Admin | User management, system configuration |
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## USP: Section 65B Certificate Generation
 
-Follow these steps:
+ChainGuard automatically generates court-compliant Section 65B certificates for electronic evidence in Indian courts, including:
+- File hash (SHA-256)
+- Blockchain transaction ID
+- Timestamps
+- System details
+- Complete chain of custody
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Getting Started
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Prerequisites
 
-# Step 3: Install the necessary dependencies.
-npm i
+- Node.js 18+
+- npm or yarn
+- Docker Desktop (for Hyperledger Fabric)
+- Go 1.21+ (for chaincode)
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### Option A: Quick Start (Simulation Mode)
+
+If you don't have Docker/Fabric set up, the backend will automatically run in simulation mode with cryptographic hashing and database-backed audit trail.
+
+```bash
+# Backend
+cd backend
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+
+# Frontend (new terminal)
+cd frontend
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Option B: Full Hyperledger Fabric Setup (Windows PowerShell)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+1. **Start the Fabric Network**:
+```powershell
+cd backend/fabric/network/scripts
 
-**Use GitHub Codespaces**
+# Run complete setup (recommended)
+.\setup-all.ps1
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Or run steps individually:
+.\start-network.ps1    # Generate crypto, start containers
+.\create-channel.ps1   # Create evidence channel
+.\deploy-chaincode.ps1 # Deploy chaincode
+```
 
-## What technologies are used for this project?
+2. **Start the Backend**:
+```bash
+cd backend
+npm install
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
 
-This project is built with:
+3. **Start the Frontend**:
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+4. **Stop the Network** (when done):
+```powershell
+cd backend/fabric/network/scripts
+.\stop-network.ps1
+```
 
-## How can I deploy this project?
+### Fabric Network Components
 
-Simply open [Lovable](https://lovable.dev/projects/83d3f2b2-8240-4ec6-a874-2176cba5dcdf) and click on Share -> Publish.
+| Component | URL | Description |
+|-----------|-----|-------------|
+| CA | https://localhost:7054 | Certificate Authority |
+| Orderer | grpcs://localhost:7050 | Ordering Service |
+| Peer | grpcs://localhost:7051 | Peer Node |
+| Channel | evidence-channel | Application Channel |
+| Chaincode | evidence v1.0 | Smart Contract |
 
-## Can I connect a custom domain to my Lovable project?
+### Default Credentials
 
-Yes, you can!
+After seeding:
+- **Admin**: admin@chainguard.gov.in / admin123
+- **Other roles**: [role]@chainguard.gov.in / password123
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## API Endpoints
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+See `/api` endpoint on the backend for full API documentation.
+
+## Environment Variables
+
+### Backend (.env)
+
+```env
+PORT=3001
+DATABASE_URL=postgresql://...
+JWT_SECRET=your-secret-key
+PINATA_API_KEY=your-pinata-key
+PINATA_API_SECRET=your-pinata-secret
+PINATA_JWT=your-pinata-jwt
+```
+
+### Frontend (.env)
+
+```env
+VITE_API_URL=http://localhost:3001/api
+```
+
+## Technology Stack
+
+- **Frontend**: React, TypeScript, Tailwind CSS, shadcn/ui
+- **Backend**: Node.js, Express, TypeScript
+- **Database**: PostgreSQL (Render)
+- **Storage**: IPFS (Pinata)
+- **Blockchain**: Hyperledger Fabric 2.5
+  - 1 Organization (Org1MSP)
+  - 1 Peer Node
+  - 1 Orderer (Solo)
+  - Fabric CA for identity management
+  - Evidence chaincode (Go)
+- **Authentication**: JWT with refresh tokens
+
+## Chaincode Functions
+
+The evidence chaincode provides the following functions:
+
+| Function | Description |
+|----------|-------------|
+| `RegisterEvidence` | Register new evidence with hash and metadata |
+| `TransferCustody` | Transfer evidence custody between users |
+| `AcceptEvidence` | Accept evidence into custody |
+| `RecordAccess` | Log evidence access events |
+| `RecordAnalysis` | Record forensic analysis submission |
+| `RecordCertificate` | Record 65B certificate generation |
+| `GetEvidence` | Retrieve evidence by ID |
+| `GetEvidenceHistory` | Get complete evidence history |
+| `GetCustodyChain` | Get chain of custody events |
+| `GetAccessLogs` | Get access logs for evidence |
+| `VerifyEvidence` | Verify evidence hash integrity |
+
+## License
+
+Proprietary - ChainGuard Evidence Management System

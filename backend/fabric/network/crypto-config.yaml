@@ -1,0 +1,24 @@
+# Crypto configuration for ChainGuard Fabric Network
+# Generates certificates for all network participants
+
+OrdererOrgs:
+  - Name: Orderer
+    Domain: chainguard.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer
+        SANS:
+          - localhost
+          - 127.0.0.1
+
+PeerOrgs:
+  - Name: Org1
+    Domain: org1.chainguard.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS:
+        - localhost
+        - 127.0.0.1
+    Users:
+      Count: 1
