@@ -22,17 +22,3 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-
-# Old project files (to be removed)
-src/
-public/
-supabase/
-bun.lockb
-components.json
-eslint.config.js
-index.html
-postcss.config.js
-tailwind.config.ts
-tsconfig.app.json
-tsconfig.node.json
-vite.config.ts
