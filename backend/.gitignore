@@ -5,3 +5,6 @@ uploads/
 wallet/
 *.log
 .DS_Store
+
+# Go vendor directory (can be regenerated with: go mod vendor)
+fabric/chaincode/evidence/vendor/
